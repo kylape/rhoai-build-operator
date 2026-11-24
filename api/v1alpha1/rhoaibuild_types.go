@@ -82,6 +82,21 @@ type RHOAIBuildStatus struct {
 	// +optional
 	InstalledVersion string `json:"installedVersion,omitempty"`
 
+	// TargetChannel is the OLM catalog channel the request resolved to.
+	// +optional
+	TargetChannel string `json:"targetChannel,omitempty"`
+
+	// TargetCSV is the ClusterServiceVersion the request selected, at
+	// resolution time. With automaticUpdates disabled the installation
+	// keeps this selection even when the channel head moves.
+	// +optional
+	TargetCSV string `json:"targetCSV,omitempty"`
+
+	// InstalledCSV is the ClusterServiceVersion name of the installed
+	// operator.
+	// +optional
+	InstalledCSV string `json:"installedCSV,omitempty"`
+
 	// FBCDigest is the digest of the installed file-based catalog.
 	// +optional
 	FBCDigest string `json:"fbcDigest,omitempty"`

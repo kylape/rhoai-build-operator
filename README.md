@@ -27,10 +27,20 @@ console flows.
 
 ## Status
 
-Scaffold. The `RHOAIBuild` API, spec validation, and status/conditions
-machinery exist; build resolution and OLM installation are next. An
-applied CR currently reports `Blocked / NotImplemented` rather than
-silently doing nothing.
+GA installs work end to end: the controller resolves the requested
+version through the `redhat-operators` catalog's PackageManifest,
+subscribes with Manual InstallPlan approval, approves only the plan
+that installs the resolved CSV, and ensures a dev-profile
+DataScienceCluster (kserve + aigateway on, everything else off) so the
+platform actually deploys its components. Readiness reports when the
+CSV is healthy, the DataScienceCluster is Ready, and the kserve
+component has deployed its CRDs.
+
+Not implemented yet: pre-release build resolution (ci/nightly/ea
+streams, `fbcDigest` pins — the quay.io/rhoai and Tracer machinery),
+automatic updates, and version changes on an installed cluster. Those
+requests block with actionable messages instead of silently doing
+nothing.
 
 ## Use cases
 
@@ -64,9 +74,18 @@ From the design doc (`docs/design.md`):
 3. Readiness — serving catalog + healthy operator conditions; record
    installed identity
 4. Pin support — `fbcDigest`/`bundleDigest` validation and install
-5. GA delegation — `redhat-operators` Subscription path
+5. GA delegation — `redhat-operators` Subscription path — done
 6. Automatic updates — daily check; OLM upgrade or same-identity
    nightly refresh (experimental, last)
+
+Items 2–3 are implemented for the GA path (no custom CatalogSource
+involved): resolution goes through the catalog's PackageManifest, and
+readiness includes the DataScienceCluster and its kserve component.
+That DataScienceCluster ensure is a deliberate addition for the
+ephemeral e2e use case — an installed operator with no
+DataScienceCluster deploys no components — and component selection
+stays out of the API's surface by shipping one opinionated dev default
+(kserve + aigateway on, everything else off) instead.
 
 ## Open items
 

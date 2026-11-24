@@ -29,10 +29,25 @@ rules:
   - list
   - watch
 - apiGroups:
+  - apiextensions.k8s.io
+  resources:
+  - customresourcedefinitions
+  verbs:
+  - get
+- apiGroups:
   - config.openshift.io
   resources:
   - clusterversions
   verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - datasciencecluster.opendatahub.io
+  resources:
+  - datascienceclusters
+  verbs:
+  - create
   - get
   - list
   - watch
@@ -92,4 +107,12 @@ rules:
   - list
   - patch
   - update
+  - watch
+- apiGroups:
+  - packages.operators.coreos.com
+  resources:
+  - packagemanifests
+  verbs:
+  - get
+  - list
   - watch

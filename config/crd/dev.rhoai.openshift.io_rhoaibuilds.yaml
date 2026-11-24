@@ -191,6 +191,11 @@ spec:
               fbcDigest:
                 description: FBCDigest is the digest of the installed file-based catalog.
                 type: string
+              installedCSV:
+                description: |-
+                  InstalledCSV is the ClusterServiceVersion name of the installed
+                  operator.
+                type: string
               installedVersion:
                 description: |-
                   InstalledVersion is the RHOAI version reported by the installed
@@ -210,6 +215,16 @@ spec:
                 type: string
               phase:
                 description: Phase is the current reconciliation phase.
+                type: string
+              targetCSV:
+                description: |-
+                  TargetCSV is the ClusterServiceVersion the request selected, at
+                  resolution time. With automaticUpdates disabled the installation
+                  keeps this selection even when the channel head moves.
+                type: string
+              targetChannel:
+                description: TargetChannel is the OLM catalog channel the request
+                  resolved to.
                 type: string
             type: object
         type: object
